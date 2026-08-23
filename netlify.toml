@@ -1,5 +1,9 @@
 [build]
+  command = "true"
   publish = "."
+
+[build.processing]
+  skip_processing = false
 
 [[headers]]
   for = "/*"

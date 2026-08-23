@@ -1,25 +1,28 @@
-# Bruk Fruy Kahsay — Portfolio
+# Bruk Fruy Kahsay — Portfolio (Netlify)
 
-Personal website of **Bruk Fruy Kahsay**, Water Resources & Irrigation Engineer.
+Static website. No npm. No build.
 
-## Publish on Netlify (easiest)
+## Upload to Netlify (do this)
 
-1. Go to [https://app.netlify.com/drop](https://app.netlify.com/drop)
-2. Drag this folder (or the zip) onto the page
-3. Wait a few seconds — your live URL appears
-4. Optional: click **Site settings → Change site name** (example: `bruk-kahsay`)
+1. Unzip the folder so you can see these files together:
+   - `index.html`
+   - `thanks.html`
+   - `bruk-kahsay.jpg`
+   - `netlify.toml`
+2. Go to https://app.netlify.com/drop
+3. Drag **the folder** (not a single file) onto the page
+4. Your site goes live
+5. Site configuration → Change site name (example: `bruk-kahsay`)
 
-No build command is needed. This is a static site (`index.html` + photo).
+## After first deploy
 
-## Publish from GitHub
+1. Netlify → **Forms** — you will see a form named `contact`
+2. Netlify → **Form notifications** → add your email `fruybiruk@gmail.com`
+   so new messages are emailed to you
 
-1. Connect this repository in [Netlify](https://app.netlify.com/)
-2. Build command: leave empty
-3. Publish directory: `.` (root)
-4. Deploy
+## GitHub import (optional)
 
-## Contact
+Repository: https://github.com/fruybiruk-commits/bruk-kahsay-portfolio
 
-- Email: fruybiruk@gmail.com
-- Phone: +251 942 744 720
-- LinkedIn: https://www.linkedin.com/in/bruk-kahsay1227/
+- Build command: `true`
+- Publish directory: `.`

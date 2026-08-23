@@ -1091,6 +1091,13 @@
       resize: vertical;
     }
 
+    .honeypot {
+      position: absolute;
+      left: -9999px;
+      height: 0;
+      overflow: hidden;
+    }
+
     /* ========== CTA ========== */
     .final-cta {
       padding: 4.5rem 0;
@@ -1725,7 +1732,11 @@
         </div>
         <div class="contact-form-box">
           <h3>Send a Message</h3>
-          <form id="contactForm">
+          <form name="contact" method="POST" action="/thanks.html" data-netlify="true" data-netlify-honeypot="bot-field" netlify>
+            <input type="hidden" name="form-name" value="contact" />
+            <p class="honeypot">
+              <label>Don’t fill this out <input name="bot-field" /></label>
+            </p>
             <div class="form-group">
               <label for="name">Name</label>
               <input type="text" id="name" name="name" placeholder="Your name" required />
@@ -1799,20 +1810,6 @@
     links.querySelectorAll('a').forEach(a => {
       a.addEventListener('click', () => links.classList.remove('open'));
     });
-
-    // Contact form → email
-    const contactForm = document.getElementById('contactForm');
-    if (contactForm) {
-      contactForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = document.getElementById('name').value.trim();
-        const email = document.getElementById('email').value.trim();
-        const message = document.getElementById('message').value.trim();
-        const subject = encodeURIComponent('Opportunity for Bruk Fruy Kahsay');
-        const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
-        window.location.href = `mailto:fruybiruk@gmail.com?subject=${subject}&body=${body}`;
-      });
-    }
   </script>
 </body>
 </html>
