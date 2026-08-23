@@ -1,28 +1,18 @@
 # Bruk Fruy Kahsay — Portfolio (Netlify)
 
-Static website. No npm. No build.
+Files:
 
-## Upload to Netlify (do this)
+- `index.html` — homepage
+- `thanks.html` — form success page
+- `css/style.css` — main styles
+- `css/thanks.css` — thank-you page styles
+- `js/main.js` — menu and navigation
+- `bruk-kahsay.jpg` — photo
+- `netlify.toml` — Netlify settings
 
-1. Unzip the folder so you can see these files together:
-   - `index.html`
-   - `thanks.html`
-   - `bruk-kahsay.jpg`
-   - `netlify.toml`
-2. Go to https://app.netlify.com/drop
-3. Drag **the folder** (not a single file) onto the page
-4. Your site goes live
-5. Site configuration → Change site name (example: `bruk-kahsay`)
+## Publish on Netlify
 
-## After first deploy
-
-1. Netlify → **Forms** — you will see a form named `contact`
-2. Netlify → **Form notifications** → add your email `fruybiruk@gmail.com`
-   so new messages are emailed to you
-
-## GitHub import (optional)
-
-Repository: https://github.com/fruybiruk-commits/bruk-kahsay-portfolio
-
-- Build command: `true`
-- Publish directory: `.`
+1. Unzip this folder
+2. Open https://app.netlify.com/drop
+3. Drag the unzipped folder onto the page
+4. Change the site name if you want
