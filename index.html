@@ -1,0 +1,1818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bruk Fruy Kahsay | Water Resources & Irrigation Engineer</title>
+  <meta name="description" content="Water Resources and Irrigation Engineer combining hydraulic engineering, GIS, AutoCAD, digital communication, and green innovation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0B1F33;
+      --forest: #176B4D;
+      --fresh: #4CAF50;
+      --steel: #3A607A;
+      --offwhite: #F7F9F8;
+      --white: #FFFFFF;
+      --text: #1a1a1a;
+      --muted: #555;
+      --light-gray: #e8eeeb;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Open Sans', system-ui, sans-serif;
+      color: var(--text);
+      background: var(--offwhite);
+      line-height: 1.6;
+      font-size: 17px;
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--navy);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .container {
+      width: min(1140px, 92%);
+      margin: 0 auto;
+    }
+
+    /* ========== NAV ========== */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(11, 31, 51, 0.97);
+      backdrop-filter: blur(8px);
+      padding: 0.85rem 0;
+      transition: box-shadow 0.3s;
+    }
+
+    .nav.scrolled {
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .logo {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: white;
+      letter-spacing: 0.02em;
+    }
+
+    .logo span {
+      color: var(--fresh);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.6rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.9);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--fresh);
+    }
+
+    .nav-cta {
+      background: var(--forest);
+      color: white !important;
+      padding: 0.45rem 1.1rem;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .nav-cta:hover {
+      background: #1a855c;
+      color: white !important;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+
+    /* ========== HERO ========== */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #132d45 55%, #0f2a22 100%);
+      color: white;
+      padding: 8.5rem 0 5.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -20%;
+      right: -10%;
+      width: 55%;
+      height: 140%;
+      background: radial-gradient(circle, rgba(23,107,77,0.25) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3rem;
+      align-items: center;
+      position: relative;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(76,175,80,0.18);
+      color: var(--fresh);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.9rem;
+      border-radius: 50px;
+      margin-bottom: 1.2rem;
+      border: 1px solid rgba(76,175,80,0.35);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+      color: white;
+      margin-bottom: 0.6rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-title {
+      font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+      color: var(--fresh);
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .hero-tagline {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.85);
+      max-width: 520px;
+      margin-bottom: 1.8rem;
+      line-height: 1.65;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.85rem 1.6rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.25s;
+      cursor: pointer;
+      border: none;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .btn-primary {
+      background: var(--forest);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #1a855c;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(23,107,77,0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: white;
+      border: 2px solid rgba(255,255,255,0.45);
+    }
+
+    .btn-outline:hover {
+      border-color: white;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .hero-photo-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-photo {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 5px solid rgba(255,255,255,0.18);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+      position: relative;
+      background: var(--navy);
+    }
+
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 12%;
+    }
+
+    .hero-photo-label {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--forest);
+      color: white;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.3rem 0.9rem;
+      border-radius: 50px;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    /* ========== FOCUS CARDS ========== */
+    .focus-section {
+      padding: 4.5rem 0 3.5rem;
+      background: var(--white);
+    }
+
+    .section-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--forest);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.7rem, 3vw, 2.2rem);
+      margin-bottom: 0.8rem;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      max-width: 620px;
+      margin-bottom: 2.5rem;
+    }
+
+    .focus-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1.2rem;
+    }
+
+    .focus-card {
+      background: var(--offwhite);
+      border-radius: 12px;
+      padding: 1.6rem 1.3rem;
+      text-align: center;
+      border: 1px solid var(--light-gray);
+      transition: all 0.25s;
+    }
+
+    .focus-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(11,31,51,0.08);
+      border-color: rgba(23,107,77,0.3);
+    }
+
+    .focus-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      font-size: 1.4rem;
+    }
+
+    .focus-icon.water { background: rgba(58,96,122,0.12); color: var(--steel); }
+    .focus-icon.gis { background: rgba(23,107,77,0.12); color: var(--forest); }
+    .focus-icon.cad { background: rgba(58,96,122,0.15); color: var(--steel); }
+    .focus-icon.digital { background: rgba(76,175,80,0.15); color: #2e7d32; }
+    .focus-icon.green { background: rgba(23,107,77,0.18); color: var(--forest); }
+
+    .focus-card h3 {
+      font-size: 0.95rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .focus-card p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* ========== STATEMENT ========== */
+    .statement {
+      padding: 4rem 0;
+      background: var(--offwhite);
+    }
+
+    .statement-box {
+      background: var(--navy);
+      border-radius: 16px;
+      padding: 3rem 3.2rem;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .statement-box::after {
+      content: '';
+      position: absolute;
+      bottom: -40%;
+      right: -5%;
+      width: 40%;
+      height: 100%;
+      background: radial-gradient(circle, rgba(23,107,77,0.35) 0%, transparent 70%);
+    }
+
+    .statement-box h2 {
+      color: white;
+      font-size: clamp(1.5rem, 2.8vw, 1.9rem);
+      margin-bottom: 1.2rem;
+      max-width: 700px;
+    }
+
+    .statement-box p {
+      color: rgba(255,255,255,0.88);
+      max-width: 680px;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      position: relative;
+      z-index: 1;
+    }
+
+    .statement-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.8rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .statement-tags span {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 0.35rem 0.9rem;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    /* ========== ABOUT ========== */
+    .about {
+      padding: 5rem 0;
+      background: var(--white);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+
+    .about-photo {
+      border-radius: 16px;
+      aspect-ratio: 4/5;
+      overflow: hidden;
+      background: var(--navy);
+      box-shadow: 0 16px 40px rgba(11,31,51,0.12);
+    }
+
+    .about-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 10%;
+    }
+
+    .about-content h2 {
+      margin-bottom: 0.8rem;
+    }
+
+    .about-identity {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      color: var(--forest);
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      margin-bottom: 1.3rem;
+    }
+
+    .about-content p {
+      color: var(--muted);
+      margin-bottom: 1.1rem;
+    }
+
+    .journey-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1.8rem;
+    }
+
+    .journey-item {
+      background: var(--offwhite);
+      border-radius: 10px;
+      padding: 1.1rem 1.2rem;
+      border-left: 3px solid var(--forest);
+    }
+
+    .journey-item h4 {
+      font-size: 0.9rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .journey-item p {
+      font-size: 0.82rem;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    /* ========== ENGINEERING ========== */
+    .engineering {
+      padding: 5rem 0;
+      background: var(--offwhite);
+    }
+
+    .eng-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .eng-card {
+      background: white;
+      border-radius: 14px;
+      padding: 1.8rem 1.6rem;
+      border: 1px solid var(--light-gray);
+      transition: all 0.25s;
+      height: 100%;
+    }
+
+    .eng-card:hover {
+      box-shadow: 0 14px 32px rgba(11,31,51,0.08);
+      border-color: rgba(58,96,122,0.25);
+    }
+
+    .eng-card .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--steel);
+      background: rgba(58,96,122,0.1);
+      padding: 0.25rem 0.7rem;
+      border-radius: 4px;
+      margin-bottom: 0.9rem;
+    }
+
+    .eng-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .eng-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .eng-card ul {
+      list-style: none;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .eng-card ul li {
+      padding: 0.25rem 0;
+      padding-left: 1.1rem;
+      position: relative;
+    }
+
+    .eng-card ul li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: var(--forest);
+      font-weight: 700;
+    }
+
+    /* ========== PROJECTS ========== */
+    .projects {
+      padding: 5rem 0;
+      background: white;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .project-card {
+      background: var(--offwhite);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--light-gray);
+      transition: all 0.25s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 36px rgba(11,31,51,0.1);
+    }
+
+    .project-img {
+      height: 160px;
+      background: linear-gradient(135deg, var(--steel), var(--navy));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .project-img.green {
+      background: linear-gradient(135deg, var(--forest), #0d4a35);
+    }
+
+    .project-img.digital {
+      background: linear-gradient(135deg, #2e7d32, var(--steel));
+    }
+
+    .project-body {
+      padding: 1.4rem 1.4rem 1.6rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-cat {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--forest);
+      margin-bottom: 0.5rem;
+    }
+
+    .project-body h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .project-body p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      flex: 1;
+      margin-bottom: 1rem;
+    }
+
+    .project-link {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--forest);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .project-link:hover {
+      color: #1a855c;
+    }
+
+    /* ========== GREEN ========== */
+    .green-section {
+      padding: 5rem 0;
+      background: linear-gradient(160deg, #0d3d2c 0%, var(--forest) 50%, #0a2e22 100%);
+      color: white;
+    }
+
+    .green-section .section-label {
+      color: var(--fresh);
+    }
+
+    .green-section .section-title {
+      color: white;
+    }
+
+    .green-section .section-sub {
+      color: rgba(255,255,255,0.85);
+    }
+
+    .green-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 2.5rem;
+      margin-top: 2.5rem;
+      align-items: center;
+    }
+
+    .green-content p {
+      color: rgba(255,255,255,0.88);
+      margin-bottom: 1.2rem;
+      line-height: 1.7;
+    }
+
+    .green-list {
+      list-style: none;
+      margin: 1.5rem 0;
+    }
+
+    .green-list li {
+      padding: 0.4rem 0;
+      padding-left: 1.4rem;
+      position: relative;
+      color: rgba(255,255,255,0.9);
+      font-size: 0.95rem;
+    }
+
+    .green-list li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--fresh);
+      font-weight: 700;
+    }
+
+    .green-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 14px;
+      padding: 1.8rem;
+    }
+
+    .green-card h3 {
+      color: white;
+      font-size: 1.15rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .green-card p {
+      color: rgba(255,255,255,0.85);
+      font-size: 0.92rem;
+      margin-bottom: 1rem;
+    }
+
+    .principle {
+      background: rgba(76,175,80,0.2);
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: white;
+      border-left: 3px solid var(--fresh);
+    }
+
+    /* ========== SKILLS ========== */
+    .skills {
+      padding: 5rem 0;
+      background: var(--offwhite);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.4rem;
+      margin-top: 2.5rem;
+    }
+
+    .skill-group {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem 1.4rem;
+      border: 1px solid var(--light-gray);
+    }
+
+    .skill-group h3 {
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 2px solid var(--light-gray);
+      color: var(--navy);
+    }
+
+    .skill-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.7rem;
+      font-size: 0.88rem;
+    }
+
+    .skill-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .skill-name {
+      color: var(--muted);
+    }
+
+    .skill-bars {
+      display: flex;
+      gap: 3px;
+    }
+
+    .bar {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: var(--light-gray);
+    }
+
+    .bar.filled {
+      background: var(--forest);
+    }
+
+    .soft-skills {
+      margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .soft-skills span {
+      background: white;
+      border: 1px solid var(--light-gray);
+      padding: 0.4rem 0.95rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* ========== EXPERIENCE ========== */
+    .experience {
+      padding: 5rem 0;
+      background: white;
+    }
+
+    .exp-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 2.5rem;
+    }
+
+    .exp-card {
+      background: var(--offwhite);
+      border-radius: 14px;
+      padding: 1.8rem 1.7rem;
+      border: 1px solid var(--light-gray);
+    }
+
+    .exp-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .exp-role {
+      font-size: 0.9rem;
+      color: var(--forest);
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+    }
+
+    .exp-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 0.8rem;
+    }
+
+    .exp-card ul {
+      list-style: none;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .exp-card ul li {
+      padding: 0.2rem 0;
+      padding-left: 1rem;
+      position: relative;
+    }
+
+    .exp-card ul li::before {
+      content: '–';
+      position: absolute;
+      left: 0;
+      color: var(--steel);
+    }
+
+    .edu-box {
+      grid-column: 1 / -1;
+      background: var(--navy);
+      color: white;
+      border-radius: 14px;
+      padding: 2rem 2.2rem;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1.8rem;
+      align-items: center;
+    }
+
+    .edu-icon {
+      width: 70px;
+      height: 70px;
+      background: rgba(76,175,80,0.2);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+    }
+
+    .edu-box h3 {
+      color: white;
+      font-size: 1.25rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .edu-box .school {
+      color: var(--fresh);
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .edu-box p {
+      color: rgba(255,255,255,0.85);
+      font-size: 0.92rem;
+    }
+
+    /* ========== VALUE ========== */
+    .value {
+      padding: 5rem 0;
+      background: var(--offwhite);
+    }
+
+    .value-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.3rem;
+      margin-top: 2.5rem;
+    }
+
+    .value-card {
+      background: white;
+      border-radius: 12px;
+      padding: 1.6rem 1.4rem;
+      text-align: center;
+      border: 1px solid var(--light-gray);
+    }
+
+    .value-num {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.8rem;
+      color: var(--forest);
+      margin-bottom: 0.5rem;
+    }
+
+    .value-card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .value-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .combo-banner {
+      margin-top: 2.5rem;
+      background: var(--navy);
+      border-radius: 14px;
+      padding: 2rem 2.5rem;
+      text-align: center;
+      color: white;
+    }
+
+    .combo-banner h3 {
+      color: white;
+      font-size: 1.35rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .combo-banner p {
+      color: rgba(255,255,255,0.85);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* ========== CONTACT ========== */
+    .contact {
+      padding: 5rem 0;
+      background: white;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 3rem;
+      margin-top: 2.5rem;
+    }
+
+    .contact-info h3 {
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+    }
+
+    .contact-info p {
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-details {
+      list-style: none;
+    }
+
+    .contact-details li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+      margin-bottom: 1.1rem;
+      font-size: 0.95rem;
+    }
+
+    .contact-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(23,107,77,0.1);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--forest);
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .contact-details a {
+      color: var(--navy);
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .contact-details a:hover {
+      color: var(--forest);
+    }
+
+
+    .interest-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .interest-list span {
+      background: var(--offwhite);
+      border: 1px solid var(--light-gray);
+      padding: 0.35rem 0.85rem;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .contact-form-box {
+      background: var(--offwhite);
+      border-radius: 14px;
+      padding: 2rem;
+      border: 1px solid var(--light-gray);
+    }
+
+    .contact-form-box h3 {
+      font-size: 1.15rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      color: var(--navy);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--light-gray);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: white;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--forest);
+    }
+
+    .form-group textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    /* ========== CTA ========== */
+    .final-cta {
+      padding: 4.5rem 0;
+      background: var(--navy);
+      text-align: center;
+      color: white;
+    }
+
+    .final-cta h2 {
+      color: white;
+      font-size: clamp(1.6rem, 3vw, 2.1rem);
+      margin-bottom: 0.8rem;
+    }
+
+    .final-cta p {
+      color: rgba(255,255,255,0.85);
+      max-width: 520px;
+      margin: 0 auto 1.8rem;
+    }
+
+    /* ========== FOOTER ========== */
+    .footer {
+      background: #071520;
+      color: rgba(255,255,255,0.7);
+      padding: 3rem 0 1.8rem;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 2rem;
+      flex-wrap: wrap;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .footer-brand .logo {
+      margin-bottom: 0.6rem;
+    }
+
+    .footer-brand p {
+      font-size: 0.88rem;
+      max-width: 320px;
+      line-height: 1.5;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-col h4 {
+      color: white;
+      font-size: 0.9rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-col a {
+      display: block;
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 0.4rem;
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover {
+      color: var(--fresh);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.85rem;
+    }
+
+    .socials {
+      display: flex;
+      gap: 0.8rem;
+    }
+
+    .socials a {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+
+    .socials a:hover {
+      background: var(--forest);
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 1024px) {
+      .focus-grid { grid-template-columns: repeat(3, 1fr); }
+      .eng-grid { grid-template-columns: 1fr 1fr; }
+      .projects-grid { grid-template-columns: 1fr 1fr; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      .value-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--navy);
+        flex-direction: column;
+        padding: 1.2rem;
+        gap: 0.8rem;
+      }
+
+      .nav-links.open { display: flex; }
+      .menu-toggle { display: block; }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-tagline { margin-left: auto; margin-right: auto; }
+      .hero-buttons { justify-content: center; }
+      .hero-photo { width: 220px; height: 220px; margin: 0 auto; }
+
+      .focus-grid { grid-template-columns: 1fr 1fr; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-photo { max-width: 320px; margin: 0 auto; aspect-ratio: 1; }
+      .journey-grid { grid-template-columns: 1fr; }
+      .eng-grid { grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .green-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .exp-grid { grid-template-columns: 1fr; }
+      .edu-box { grid-template-columns: 1fr; text-align: center; }
+      .edu-icon { margin: 0 auto; }
+      .value-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .statement-box { padding: 2rem 1.5rem; }
+    }
+
+    @media (max-width: 480px) {
+      .focus-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#home" class="logo">BRUK <span>FRUY</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#green">Green Innovation</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact" class="nav-cta">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge">Water Resources & Irrigation Engineer</div>
+        <h1>Bruk Fruy Kahsay</h1>
+        <p class="hero-title">Engineering solutions. Geospatial intelligence. Digital communication. Green innovation.</p>
+        <p class="hero-tagline">
+          I am a multidisciplinary professional combining engineering, GIS, CAD design, digital media, and sustainability to develop practical solutions for water, agriculture, infrastructure, climate resilience, and community development.
+        </p>
+        <div class="hero-buttons">
+          <a href="#projects" class="btn btn-primary">Explore My Work</a>
+          <a href="#contact" class="btn btn-outline">Download CV</a>
+        </div>
+      </div>
+      <div class="hero-photo-wrap">
+        <div class="hero-photo">
+          <img src="bruk-kahsay.jpg" alt="Bruk Fruy Kahsay, Water Resources and Irrigation Engineer" />
+          <span class="hero-photo-label">Addis Ababa, Ethiopia</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFESSIONAL FOCUS -->
+  <section class="focus-section">
+    <div class="container">
+      <p class="section-label">Professional Focus</p>
+      <h2 class="section-title">What I Bring to the Table</h2>
+      <p class="section-sub">Primary identity as a Water Resources & Irrigation Engineer, supported by strong technical specializations and complementary skills.</p>
+      <div class="focus-grid">
+        <div class="focus-card">
+          <div class="focus-icon water">💧</div>
+          <h3>Water & Irrigation</h3>
+          <p>Planning, hydraulic analysis, agricultural water management & sustainable solutions.</p>
+        </div>
+        <div class="focus-card">
+          <div class="focus-icon gis">🗺️</div>
+          <h3>GIS & Geospatial</h3>
+          <p>ArcGIS, spatial analysis, mapping, remote sensing & geographic visualization.</p>
+        </div>
+        <div class="focus-card">
+          <div class="focus-icon cad">📐</div>
+          <h3>CAD & Design</h3>
+          <p>AutoCAD technical drawings, layouts, infrastructure visualization & documentation.</p>
+        </div>
+        <div class="focus-card">
+          <div class="focus-icon digital">🎬</div>
+          <h3>Digital Communication</h3>
+          <p>Video editing, content creation, social media & digital storytelling.</p>
+        </div>
+        <div class="focus-card">
+          <div class="focus-icon green">🌱</div>
+          <h3>Green Innovation</h3>
+          <p>Climate action, waste-to-value, sustainable entrepreneurship & youth engagement.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATEMENT -->
+  <section class="statement">
+    <div class="container">
+      <div class="statement-box">
+        <h2>Connecting Engineering With Innovation</h2>
+        <p>
+          Modern development problems rarely belong to one discipline. Water scarcity is connected to agriculture. Agriculture is connected to climate. Climate is connected to communities and infrastructure. And technical solutions must ultimately be communicated effectively to the people who use them.
+        </p>
+        <p style="margin-top:1rem;">
+          My multidisciplinary background allows me to approach these challenges from several perspectives. I design. I analyze. I communicate. I innovate.
+        </p>
+        <div class="statement-tags">
+          <span>Water Security</span>
+          <span>Food Production</span>
+          <span>Climate Resilience</span>
+          <span>Infrastructure</span>
+          <span>Community Livelihoods</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-photo">
+          <img src="bruk-kahsay.jpg" alt="Professional portrait of Bruk Fruy Kahsay" />
+        </div>
+        <div class="about-content">
+          <p class="section-label">About Me</p>
+          <h2 class="section-title">Engineer. Designer. Communicator. Innovator.</h2>
+          <p class="about-identity">Water Resources & Irrigation Engineer · Ethiopia</p>
+          <p>
+            I am Bruk Fruy Kahsay, a Water Resources and Irrigation Engineer with a growing multidisciplinary career spanning engineering, geospatial technology, digital media, and green innovation.
+          </p>
+          <p>
+            My academic foundation is in Water Resources and Irrigation Engineering, where I developed knowledge in water-resource planning, irrigation systems, hydraulic engineering, hydrology, and infrastructure-related analysis.
+          </p>
+          <p>
+            Beyond engineering, I have deliberately developed complementary skills in AutoCAD, ArcGIS, remote sensing, digital content creation, video editing, and social media communication. I believe technical expertise becomes more valuable when transformed into understandable information, practical designs, and solutions that create measurable impact.
+          </p>
+          <div class="journey-grid">
+            <div class="journey-item">
+              <h4>Engineering Foundation</h4>
+              <p>Water resources, irrigation design, hydraulics, hydrology & sustainable infrastructure.</p>
+            </div>
+            <div class="journey-item">
+              <h4>Technology & Design</h4>
+              <p>AutoCAD, ArcGIS, remote sensing, engineering drawing & digital documentation.</p>
+            </div>
+            <div class="journey-item">
+              <h4>Digital Communication</h4>
+              <p>Video editing, content creation, social media & visual storytelling.</p>
+            </div>
+            <div class="journey-item">
+              <h4>Sustainability</h4>
+              <p>Climate action, green entrepreneurship, waste-to-value & youth innovation.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENGINEERING & DESIGN -->
+  <section class="engineering" id="engineering">
+    <div class="container">
+      <p class="section-label">Engineering & Design</p>
+      <h2 class="section-title">Core Technical Capabilities</h2>
+      <p class="section-sub">Primary discipline: Water Resources & Irrigation Engineering, supported by CAD and geospatial technology.</p>
+      <div class="eng-grid">
+        <div class="eng-card">
+          <span class="tag">Core Discipline</span>
+          <h3>Water Resources & Irrigation</h3>
+          <p>Planning and design of irrigation systems that improve water-use efficiency while supporting agricultural productivity.</p>
+          <ul>
+            <li>Irrigation planning & design</li>
+            <li>Water resources assessment</li>
+            <li>Hydrological & hydraulic analysis</li>
+            <li>Agricultural water management</li>
+            <li>Water supply & drainage concepts</li>
+            <li>Hydraulic structures</li>
+          </ul>
+        </div>
+        <div class="eng-card">
+          <span class="tag">Design Tool</span>
+          <h3>AutoCAD Design</h3>
+          <p>Technical drawings and engineering visualization that communicate information clearly.</p>
+          <ul>
+            <li>Engineering layouts</li>
+            <li>Irrigation drawings</li>
+            <li>Water-supply & drainage layouts</li>
+            <li>Building-related drawings</li>
+            <li>Construction documentation</li>
+            <li>Conceptual infrastructure design</li>
+          </ul>
+        </div>
+        <div class="eng-card">
+          <span class="tag">Geospatial</span>
+          <h3>ArcGIS & Remote Sensing</h3>
+          <p>Bridging engineering, environment, agriculture, and spatial decision-making.</p>
+          <ul>
+            <li>Spatial analysis & mapping</li>
+            <li>Watershed analysis</li>
+            <li>Agricultural & environmental mapping</li>
+            <li>Infrastructure & asset mapping</li>
+            <li>Digital cartography</li>
+            <li>Geographic visualization</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="projects" id="projects">
+    <div class="container">
+      <p class="section-label">Selected Work</p>
+      <h2 class="section-title">Projects & Concepts</h2>
+      <p class="section-sub">A selection of engineering, geospatial, digital, and green innovation work.</p>
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="project-img">Irrigation System<br/>Improvement</div>
+          <div class="project-body">
+            <span class="project-cat">Water & Agriculture</span>
+            <h3>Irrigation System Improvement</h3>
+            <p>Conceptual project exploring the transition from conventional furrow irrigation toward improved water-use efficiency with drip systems, pumping, and scheduling.</p>
+            <a href="#contact" class="project-link">View details →</a>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-img">GIS & Water<br/>Resource Mapping</div>
+          <div class="project-body">
+            <span class="project-cat">GIS & Environment</span>
+            <h3>GIS & Water Resource Mapping</h3>
+            <p>Spatial analysis of relationships between water resources, terrain, agriculture, infrastructure, and communities using ArcGIS.</p>
+            <a href="#contact" class="project-link">View details →</a>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-img">Engineering<br/>CAD Design</div>
+          <div class="project-body">
+            <span class="project-cat">Engineering Design</span>
+            <h3>Engineering CAD Design</h3>
+            <p>Technical drawing and layout concepts using AutoCAD for water supply, drainage, and infrastructure applications.</p>
+            <a href="#contact" class="project-link">View details →</a>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-img green">Waste Plastic<br/>to Value</div>
+          <div class="project-body">
+            <span class="project-cat">Green Innovation</span>
+            <h3>Waste Plastic to Value</h3>
+            <p>Entrepreneurial concept converting waste plastic into useful products — collect, sort, process, manufacture, and market.</p>
+            <a href="#contact" class="project-link">View details →</a>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-img green">Green<br/>Entrepreneurship</div>
+          <div class="project-body">
+            <span class="project-cat">Climate Innovation</span>
+            <h3>Green Entrepreneurship</h3>
+            <p>Exploration of business opportunities combining environmental benefits with economic value in waste, recycling, and sustainable agriculture.</p>
+            <a href="#contact" class="project-link">View details →</a>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-img digital">Digital Content<br/>Projects</div>
+          <div class="project-body">
+            <span class="project-cat">Digital Media</span>
+            <h3>Digital Content Projects</h3>
+            <p>Video, social media, storytelling, and campaign communication for awareness, education, and organizational promotion.</p>
+            <a href="#contact" class="project-link">View details →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GREEN INNOVATION -->
+  <section class="green-section" id="green">
+    <div class="container">
+      <p class="section-label">Sustainability</p>
+      <h2 class="section-title">Green Innovation & Climate Action</h2>
+      <p class="section-sub">Turning environmental challenges into opportunities for innovation, livelihoods, and resilience.</p>
+      <div class="green-grid">
+        <div class="green-content">
+          <p>
+            My interest in environmental sustainability goes beyond awareness. I am interested in developing and supporting practical ideas around waste reduction, recycling, green entrepreneurship, climate resilience, sustainable agriculture, and water conservation.
+          </p>
+          <p>
+            Through involvement with <strong>Green Future Africa</strong>, I have contributed to an environment where emerging climate-focused ideas and initiatives can be discussed, evaluated, supported, and communicated.
+          </p>
+          <ul class="green-list">
+            <li>Climate-focused startups & green technology</li>
+            <li>Waste-management innovation & circular economy</li>
+            <li>Sustainable agriculture & water resilience</li>
+            <li>Youth engagement & environmental entrepreneurship</li>
+          </ul>
+          <a href="#contact" class="btn btn-primary" style="margin-top:0.5rem;">Explore Green Innovation →</a>
+        </div>
+        <div class="green-card">
+          <h3>Waste-to-Value Principle</h3>
+          <p>Africa's environmental challenges are also opportunities for innovation. Waste can become a resource. Water challenges can stimulate better technology. Agricultural constraints can create new business models.</p>
+          <div class="principle">
+            Reduce waste → Recover resources → Create products → Generate livelihoods
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="skills" id="skills">
+    <div class="container">
+      <p class="section-label">Capabilities</p>
+      <h2 class="section-title">Professional Skills</h2>
+      <p class="section-sub">Technical depth first, supported by design, communication, and sustainability skills.</p>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h3>Engineering</h3>
+          <div class="skill-item"><span class="skill-name">Water Resources Eng.</span><div class="skill-bars"><span class="bar filled"></span><span class="bar filled"></span><span class="bar filled"></span><span class="bar filled"></span><span class="bar filled"></span></div></div>
+          <div class="skill-item"><span class="skill-name">Irrigation Engineering</span><div class="skill-bars"><span class="bar filled"></span><span class="bar filled"></span><span class="bar filled"></span><span class="bar filled"></span><span class="bar filled"></span></div></div>
+          <div class="skill-item"><span class="skill-name">Irrigation Planning</span><div class="skill-bars"><span class="bar filled"></span><span class="bar filled"></span><span class="bar filled"></span><span class="bar filled"></span><span class="bar filled"></span></div></div>
+          <div class="skill-item"><span class="skill-name">Hydrological Analysis</span><div class="skill-bars"><span class="bar filled"></span><span class="bar filled"></span><span class="bar filled"></span><span class="bar filled"></span><span class="bar"></span></div></div>
+          <div class="skill-item"><span class="skill-name">Hydraulic Analysis</span><div class="skill-bars"><span class="bar filled"></span><span class="bar filled"></span><span class="bar filled"></span><span class="bar filled"></span><span class="bar"></span></div></div>
+          <div class="skill-item"><span class="skill-name">Water Supply & Drainage</span><div class="skill-bars"><span class="bar filled"></span><span class="bar filled"></span><span class="bar filled"></span><span class="bar filled"></span><span class="bar"></span></div></div>
+        </div>
+        <div class="skill-group">
+          <h3>Design & GIS</h3>
+          <div class="skill-item"><span class="skill-name">AutoCAD</span><div class="skill-bars"><span class="bar filled"></span><span class="bar filled"></span><span class="bar filled"></span><span class="bar filled"></span><span class="bar filled"></span></div></div>
+          <div class="skill-item"><span class="skill-name">Technical Drawing</span><div class="skill-bars"><span class="bar filled"></span><span class="bar filled"></span><span class="bar filled"></span><span class="bar filled"></span><span class="bar filled"></span></div></div>
+          <div class="skill-item"><span class="skill-name">ArcGIS</span><div class="skill-bars"><span class="bar filled"></span><span class="bar filled"></span><span class="bar filled"></span><span class="bar filled"></span><span class="bar"></span></div></div>
+          <div class="skill-item"><span class="skill-name">Remote Sensing</span><div class="skill-bars"><span class="bar filled"></span><span class="bar filled"></span><span class="bar filled"></span><span class="bar filled"></span><span class="bar"></span></div></div>
+          <div class="skill-item"><span class="skill-name">Engineering Visualization</span><div class="skill-bars"><span class="bar filled"></span><span class="bar filled"></span><span class="bar filled"></span><span class="bar filled"></span><span class="bar"></span></div></div>
+        </div>
+        <div class="skill-group">
+          <h3>Digital</h3>
+          <div class="skill-item"><span class="skill-name">Video Editing</span><div class="skill-bars"><span class="bar filled"></span><span class="bar filled"></span><span class="bar filled"></span><span class="bar filled"></span><span class="bar"></span></div></div>
+          <div class="skill-item"><span class="skill-name">Content Creation</span><div class="skill-bars"><span class="bar filled"></span><span class="bar filled"></span><span class="bar filled"></span><span class="bar filled"></span><span class="bar"></span></div></div>
+          <div class="skill-item"><span class="skill-name">Social Media Comm.</span><div class="skill-bars"><span class="bar filled"></span><span class="bar filled"></span><span class="bar filled"></span><span class="bar filled"></span><span class="bar"></span></div></div>
+          <div class="skill-item"><span class="skill-name">Visual Storytelling</span><div class="skill-bars"><span class="bar filled"></span><span class="bar filled"></span><span class="bar filled"></span><span class="bar filled"></span><span class="bar"></span></div></div>
+          <div class="skill-item"><span class="skill-name">Digital Marketing</span><div class="skill-bars"><span class="bar filled"></span><span class="bar filled"></span><span class="bar filled"></span><span class="bar"></span><span class="bar"></span></div></div>
+        </div>
+        <div class="skill-group">
+          <h3>Sustainability</h3>
+          <div class="skill-item"><span class="skill-name">Climate Action</span><div class="skill-bars"><span class="bar filled"></span><span class="bar filled"></span><span class="bar filled"></span><span class="bar filled"></span><span class="bar"></span></div></div>
+          <div class="skill-item"><span class="skill-name">Green Innovation</span><div class="skill-bars"><span class="bar filled"></span><span class="bar filled"></span><span class="bar filled"></span><span class="bar filled"></span><span class="bar"></span></div></div>
+          <div class="skill-item"><span class="skill-name">Waste Management</span><div class="skill-bars"><span class="bar filled"></span><span class="bar filled"></span><span class="bar filled"></span><span class="bar filled"></span><span class="bar"></span></div></div>
+          <div class="skill-item"><span class="skill-name">Sustainable Development</span><div class="skill-bars"><span class="bar filled"></span><span class="bar filled"></span><span class="bar filled"></span><span class="bar filled"></span><span class="bar"></span></div></div>
+          <div class="skill-item"><span class="skill-name">Environmental Advocacy</span><div class="skill-bars"><span class="bar filled"></span><span class="bar filled"></span><span class="bar filled"></span><span class="bar filled"></span><span class="bar"></span></div></div>
+        </div>
+      </div>
+      <div class="soft-skills">
+        <span>Problem Solving</span>
+        <span>Analytical Thinking</span>
+        <span>Communication</span>
+        <span>Teamwork</span>
+        <span>Leadership</span>
+        <span>Adaptability</span>
+        <span>Creativity</span>
+        <span>Research</span>
+        <span>Project Coordination</span>
+        <span>Community Engagement</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE & EDUCATION -->
+  <section class="experience" id="experience">
+    <div class="container">
+      <p class="section-label">Background</p>
+      <h2 class="section-title">Experience & Education</h2>
+      <div class="exp-grid">
+        <div class="exp-card">
+          <h3>Engineering Internship</h3>
+          <p class="exp-role">Tigray Regional Water Resources Sector</p>
+          <p>Exposure to practical water-resources activities, technical environments, engineering processes, and water-sector operations.</p>
+          <ul>
+            <li>Water resources engineering</li>
+            <li>Irrigation planning</li>
+            <li>Hydraulic analysis</li>
+            <li>Technical documentation</li>
+          </ul>
+        </div>
+        <div class="exp-card">
+          <h3>National Identification / Registration</h3>
+          <p class="exp-role">Digital & Community Experience</p>
+          <p>Worked directly with people, handling registration processes, maintaining accuracy, and operating in a target-oriented environment.</p>
+          <ul>
+            <li>Communication & customer interaction</li>
+            <li>Data handling & responsibility</li>
+            <li>Teamwork & time management</li>
+          </ul>
+        </div>
+        <div class="edu-box">
+          <div class="edu-icon">🎓</div>
+          <div>
+            <h3>BSc — Water Resources & Irrigation Engineering</h3>
+            <p class="school">Aksum University</p>
+            <p>Academic foundation in hydrology, hydraulics, irrigation engineering, water resources, fluid mechanics, hydraulic structures, agricultural water management, environmental considerations, and engineering design.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUE PROPOSITION -->
+  <section class="value">
+    <div class="container">
+      <p class="section-label">Value Proposition</p>
+      <h2 class="section-title">What I Bring</h2>
+      <div class="value-grid">
+        <div class="value-card">
+          <div class="value-num">01</div>
+          <h3>Technical Thinking</h3>
+          <p>Engineering background to understand technical problems systematically.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-num">02</div>
+          <h3>Design Capability</h3>
+          <p>AutoCAD and GIS to transform ideas into visual and spatial outputs.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-num">03</div>
+          <h3>Communication</h3>
+          <p>Digital media skills to communicate technical ideas to broader audiences.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-num">04</div>
+          <h3>Sustainability</h3>
+          <p>Green innovation connecting technical work with environmental and social impact.</p>
+        </div>
+      </div>
+      <div class="combo-banner">
+        <h3>Engineer + Designer + Communicator + Innovator</h3>
+        <p>Engineering gives technical depth. GIS/CAD gives visualization. Digital media gives communication power. Green innovation gives a sustainability perspective.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <p class="section-label">Get in Touch</p>
+      <h2 class="section-title">Let's Build Something Useful Together</h2>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3>Open to Opportunities</h3>
+          <p>
+            I am open to professional opportunities, engineering projects, consulting, collaborations, internships, fellowships, volunteer initiatives, digital projects, and sustainability-focused partnerships.
+          </p>
+          <ul class="contact-details">
+            <li>
+              <span class="contact-icon">✉️</span>
+              <div>
+                <strong>Email</strong>
+                <a href="mailto:fruybiruk@gmail.com">fruybiruk@gmail.com</a>
+              </div>
+            </li>
+            <li>
+              <span class="contact-icon">📱</span>
+              <div>
+                <strong>Phone</strong>
+                <a href="tel:+251942744720">+251 942 744 720</a>
+              </div>
+            </li>
+            <li>
+              <span class="contact-icon">💼</span>
+              <div>
+                <strong>LinkedIn</strong>
+                <a href="https://www.linkedin.com/in/bruk-kahsay1227/" target="_blank" rel="noopener noreferrer">linkedin.com/in/bruk-kahsay1227</a>
+              </div>
+            </li>
+            <li>
+              <span class="contact-icon">📍</span>
+              <div>
+                <strong>Location</strong>
+                Addis Ababa, Ethiopia
+              </div>
+            </li>
+          </ul>
+          <div class="interest-list">
+            <span>Water Resources</span>
+            <span>Irrigation</span>
+            <span>WASH</span>
+            <span>GIS</span>
+            <span>AutoCAD</span>
+            <span>Climate Action</span>
+            <span>Green Innovation</span>
+            <span>Digital Communication</span>
+          </div>
+        </div>
+        <div class="contact-form-box">
+          <h3>Send a Message</h3>
+          <form id="contactForm">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" placeholder="Your name" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Tell me about the opportunity or project..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final-cta">
+    <div class="container">
+      <h2>Have a Project or Opportunity?</h2>
+      <p>Let's discuss how engineering, technology, communication, and sustainability can create a practical solution.</p>
+      <a href="#contact" class="btn btn-primary">Contact Me</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#home" class="logo">BRUK <span>FRUY</span></a>
+          <p>Water Resources & Irrigation Engineer | GIS & AutoCAD Designer | Digital Content Creator | Green Innovation Advocate</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4>Navigate</h4>
+            <a href="#about">About</a>
+            <a href="#engineering">Engineering</a>
+            <a href="#projects">Projects</a>
+            <a href="#green">Green Innovation</a>
+          </div>
+          <div class="footer-col">
+            <h4>More</h4>
+            <a href="#skills">Skills</a>
+            <a href="#experience">Experience</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Bruk Fruy Kahsay. All Rights Reserved.</p>
+        <div class="socials">
+          <a href="https://www.linkedin.com/in/bruk-kahsay1227/" target="_blank" rel="noopener noreferrer" title="LinkedIn">in</a>
+          <a href="mailto:fruybiruk@gmail.com" title="Email">✉</a>
+          <a href="tel:+251942744720" title="Phone">☎</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu
+    const toggle = document.getElementById('menuToggle');
+    const links = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => links.classList.toggle('open'));
+
+    // Close menu on link click
+    links.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => links.classList.remove('open'));
+    });
+
+    // Contact form → email
+    const contactForm = document.getElementById('contactForm');
+    if (contactForm) {
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const message = document.getElementById('message').value.trim();
+        const subject = encodeURIComponent('Opportunity for Bruk Fruy Kahsay');
+        const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+        window.location.href = `mailto:fruybiruk@gmail.com?subject=${subject}&body=${body}`;
+      });
+    }
+  </script>
+</body>
+</html>
